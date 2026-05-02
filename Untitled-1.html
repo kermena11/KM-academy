@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>akadeMy - Enrollment</title>
+<style>
+  :root {
+    --bg: #0b0f0e;
+    --bg2: #001a14;
+    --card: #141414;
+    --border: #2a2a2a;
+    --text: #ffffff;
+    --sub: #888;
+    --accent: #00ffae;
+    --accent-dark: #00cc8a;
+    --nav-bg: #111;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  .wrapper {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .intro {
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    background: linear-gradient(120deg, #0b0f0e, #001a14);
+    text-align: center;
+  }
+
+  .intro-text h1 { font-size: 50px; line-height: 1.3; }
+  .intro-text span { color: var(--accent); }
+  .intro-text p { margin-top: 20px; color: var(--sub); }
+
+  nav1 {
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+
+  .logo {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+
+  .nav1-links { display: flex; gap: 6px; align-items: center; }
+
+  .nav1-links a {
+    text-decoration: none;
+    color: var(--sub);
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+
+  .nav1-links a:hover, .nav1-links a.active {
+    color: var(--accent);
+    background: rgba(0, 255, 174, 0.08);
+  }
+
+  .btn-start {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-start:hover { background: var(--accent-dark); }
+
+  .page-body { display: flex; flex: 1; }
+
+  nav2 {
+    background: #111;
+    border-right: 1px solid var(--border);
+    padding: 24px 12px;
+    display: flex;
+    flex-direction: column;
+    width: 200px;
+    min-height: calc(100vh - 70px);
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .nav2-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0 12px;
+    margin-bottom: 10px;
+  }
+
+  nav2 a {
+    text-decoration: none;
+    color: var(--sub);
+    font-size: 13px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+  }
+
+  nav2 a:hover, nav2 a.active {
+    color: var(--accent);
+    background: rgba(0, 255, 174, 0.08);
+  }
+
+  .content-area { flex: 1; display: flex; flex-direction: column; }
+
+  .main {
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .form-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .form-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--accent);
+  }
+
+  .form-sub { font-size: 13px; color: var(--sub); margin-bottom: 28px; }
+
+  .form-group { margin-bottom: 18px; }
+
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--sub);
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    background: #1a1a1a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus { border-color: var(--accent); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+  }
+
+  button[type="submit"]:hover { background: var(--accent-dark); }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <nav1>
+    <div class="logo">KM academy❤️</div>
+    <div class="nav1-links">
+      <a href="#">Home</a>
+      <a href="#" class="active">Courses</a>
+      <a href="#">Teachers</a>
+      <a href="#">Support</a>
+    </div>
+    <div class="nav1-right">
+      <button class="btn-start">Get Started</button>
+    </div>
+  </nav1>
+
+  <div class="page-body">
+    <nav2>
+      <div class="nav2-label">Command Center</div>
+      <a href="#" class="active">🎓 Enrollments</a>
+      <a href="#">📋 Exams</a>
+      <a href="#">⚡ Practice</a>
+      <a href="#">📊 Analytics</a>
+    </nav2>
+
+    <div class="content-area">
+      <section class="intro">
+        <div class="intro-text">
+          <h1><span>now</span> you can enroll your courses, <span>let's go!!</span></h1>
+          <p>Start your journey and enroll in our advanced courses.</p>
+        </div>
+      </section>
+
+      <div class="main">
+        <div class="form-card">
+          <div class="form-title">Your Registration</div>
+          <div class="form-sub">Start your journey with us ❤️.</div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" id="firstName">
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" id="lastName">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email">
+          </div>
+
+          <div class="form-group">
+            <label>Access Key</label>
+            <input type="password" id="accessKey">
+          </div>
+
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="phone">
+          </div>
+
+          <div class="form-group">
+            <label>Select Course</label>
+            <select id="course">
+              <option value="">-- Choose your course--</option>
+              <option>AI & Machine Learning</option>
+              <option>HTML & CSS</option>
+              <option>Computer Science</option>
+              <option>C++ Development</option>
+              <option>PHP Backend</option>
+            </select>
+          </div>
+
+          <button type="submit" onclick="saveData()">Submit </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function saveData() {
+    const data = {
+      firstName : document.getElementById('firstName').value,
+      lastName  : document.getElementById('lastName').value,
+      email     : document.getElementById('email').value,
+      accessKey : document.getElementById('accessKey').value,
+      phone     : document.getElementById('phone').value,
+      course    : document.getElementById('course').value
+    };
+
+   
+    const existing = JSON.parse(localStorage.getItem('enrollments') || '[]');
+    existing.push(data);
+    localStorage.setItem('enrollments', JSON.stringify(existing));
+
+    alert('saved successfully');
+  }
+</script>
+
+</body>
+</html>
